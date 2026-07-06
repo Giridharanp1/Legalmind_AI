@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base:       #070504;
+  --bg-card:       rgba(18, 12, 8, 0.65);
+  --bg-soft:       rgba(28, 18, 12, 0.5);
+  --border-main:   rgba(184, 134, 11, 0.2);
+  --border-gold:   rgba(212, 175, 55, 0.25);
+  --gold:          #d4af37;
+  --gold-bright:   #f3e5ab;
+  --gold-dim:      #aa7c11;
+  --brown-light:   #8b5a2b;
+  --text-main:     #f4ebd0;
+  --text-muted:    #c5b358;
+  --text-faint:    #8c7853;
+  --accent-red:    #9e2a2b;
+  --accent-green:  #3b7a57;
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-main);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-base);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(139, 90, 43, 0.05) 0%, transparent 45%);
+  color: var(--text-main);
+  font-family: var(--font-geist-sans), Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar          { width: 6px; height: 6px; }
+::-webkit-scrollbar-track    { background: #0c0805; }
+::-webkit-scrollbar-thumb    { background: #4a311b; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ── Glassmorphism Card ── */
+.legal-panel {
+  background: linear-gradient(135deg, rgba(22, 14, 9, 0.8) 0%, rgba(12, 8, 5, 0.9) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 
+    0 10px 40px -10px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 20px rgba(212, 175, 55, 0.02);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.legal-panel:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 
+    0 15px 45px -5px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 30px rgba(212, 175, 55, 0.03);
+}
+
+/* ── Soft inner panel ── */
+.legal-soft {
+  background: rgba(10, 6, 4, 0.6);
+  border: 1px dashed rgba(212, 175, 55, 0.15);
+  border-radius: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+.legal-soft:hover {
+  background: rgba(14, 9, 6, 0.7);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+/* ── Form fields ── */
+.legal-field {
+  background: rgba(8, 5, 3, 0.8);
+  border: 1px solid rgba(184, 134, 11, 0.3);
+  color: var(--text-main);
+  border-radius: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.legal-field::placeholder { 
+  color: rgba(244, 235, 208, 0.35); 
+}
+
+.legal-field:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(14, 9, 6, 0.9);
+  box-shadow: 
+    0 0 0 3px rgba(212, 175, 55, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+select.legal-field option { 
+  background: #120c08; 
+  color: var(--text-main); 
+}
+
+/* ── Gold divider ── */
+.gold-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5) 50%, transparent);
+  opacity: 0.6;
+  margin: 1.5rem 0;
+}
+
+/* ── Micro-Animations ── */
+@keyframes borderPulse {
+  0%, 100% { border-color: rgba(212, 175, 55, 0.15); box-shadow: 0 0 0 rgba(212, 175, 55, 0); }
+  50%       { border-color: rgba(212, 175, 55, 0.5); box-shadow: 0 0 15px rgba(212, 175, 55, 0.1); }
+}
+
+.upload-zone { 
+  animation: borderPulse 3s ease-in-out infinite; 
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseGold {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.2)); }
+  50% { transform: scale(1.03); filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6)); }
+}
+
+.pulse-gold-icon {
+  animation: pulseGold 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ── Custom Button Styles ── */
+.btn-gold {
+  background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+  color: #070504;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+.btn-dark {
+  background: rgba(22, 14, 9, 0.5);
+  color: #f4ebd0;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: rgba(28, 18, 12, 0.8);
+  border-color: rgba(212, 175, 55, 0.45);
+  color: #ffffff;
+}
+
+/* ── Text Gradients ── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
